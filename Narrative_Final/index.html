@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One industry, different bestsellers</title>
+<style>
+:root{color-scheme:dark;--bg:#10171d;--panel:#172129;--line:#34424c;--text:#f2f0e7;--sub:#b8c4c9;--action:#77ddcf;--rpg:#ffc47a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1260px;margin:auto;padding:40px 48px 30px}
+header{border-bottom:1px solid var(--line);padding-bottom:25px}
+.eyebrow{color:var(--action);font-size:.79rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.038em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6vw,4.85rem);margin:6px 0 12px}
+h2{font-size:clamp(2rem,3.45vw,3.2rem);margin:10px 0 14px}
+p{margin:0 0 13px}
+.sub,small,footer{color:var(--sub)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0}
+button,select{background:#1b2831;color:var(--text);border:1px solid var(--line);border-radius:7px;font:inherit;cursor:pointer}
+button{padding:9px 13px}
+button:hover,select:hover{border-color:var(--action)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--action);outline-offset:3px}
+nav button{text-align:left;font-size:.9rem;border-top:3px solid #42535e}
+nav button[aria-current=step]{border-top-color:var(--action);color:var(--action);background:#1a3336}
+nav button span{display:inline-block;margin-right:.55rem;color:inherit}
+.layout{display:grid;grid-template-columns:minmax(245px,.72fr) minmax(0,1.55fr);gap:32px;align-items:start}
+.copy{padding:14px 0 0}
+#narration{color:var(--sub);max-width:37ch}
+#note{border-left:2px solid var(--action);padding-left:13px;margin-top:22px;font-size:.9rem;max-width:42ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:21px 23px}
+.panel h3{font-size:1.12rem;margin:0 0 2px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.controls[hidden]{display:none}
+label{display:grid;font-size:.8rem;color:var(--sub);gap:3px}
+select{padding:5px 8px;min-width:130px}
+.chart{margin-top:13px}
+.axis{margin:11px 60px 4px 113px;display:flex;justify-content:space-between;color:var(--sub);font-size:.68rem;font-variant-numeric:tabular-nums}
+.region{padding:9px 0;border-top:1px solid var(--line)}
+.region strong{display:block;margin-bottom:4px;font-size:.88rem}
+.bar{display:grid;grid-template-columns:105px minmax(0,1fr) 52px;gap:8px;align-items:center;width:100%;padding:3px 0;background:transparent;border:0;text-align:left;font-size:.79rem}
+.bar:hover,.bar:focus-visible{background:#24333f}
+.track{background:#25343e;height:10px;border-radius:2px;overflow:hidden}
+.fill{display:block;height:100%;background:#a8bcc9}
+.fill.action{background:var(--action)}
+.fill.rpg{background:var(--rpg)}
+.value{text-align:right;font-variant-numeric:tabular-nums}
+#detail{background:#111a21;padding:9px 10px;margin-top:8px;min-height:41px;font-size:.81rem;color:var(--sub);border-radius:5px}
+.actions{display:flex;justify-content:space-between;gap:8px;margin:21px 0}
+#next{background:var(--action);color:#102425;border-color:var(--action);font-weight:700}
+footer{border-top:1px solid var(--line);padding-top:12px;font-size:.82rem}
+footer p{margin:8px 0}
+a{color:var(--action)}
+@media(max-width:720px){main{padding:24px 18px}.layout{display:block}.copy{padding:0}.panel{padding:15px;margin-top:18px}nav{gap:4px}nav button{padding:6px;font-size:.75rem}nav button span{display:block}.bar{grid-template-columns:86px minmax(0,1fr) 43px}.axis{margin-left:94px;margin-right:51px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Video game sales · 1980–2016</p>
+<h1>One industry, different bestsellers</h1>
+<p class="sub">How the games that sold best changed across North America, Europe and Japan.</p>
+</header>
+<nav aria-label="Story progress" id="progress"></nav>
+<div class="layout">
+<section class="copy" aria-live="polite">
+<p class="eyebrow" id="step"></p>
+<h2 id="headline"></h2>
+<p id="narration"></p>
+<p id="note"></p>
+</section>
+<section class="panel" aria-labelledby="chart-title">
+<h3 id="chart-title"></h3>
+<small id="metric"></small>
+<div class="controls" id="controls" hidden>
+<label>Release period <select id="period"></select></label>
+<label>Genre <select id="genre"></select></label>
+</div>
+<div class="chart"><div class="axis" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span></div><div id="chart"></div></div>
+<div id="detail" role="status"></div>
+</section>
+</div>
+<div class="actions"><button id="back" type="button">← Back</button><button id="next" type="button"></button></div>
+<footer>
+<details><summary>Data, definitions and sources</summary>
+<p id="coverage"></p>
+<p>Sales are reported in millions of copies per title–platform record. Each percentage divides a genre’s sales by total recorded sales across all 12 genres within the same region and release period. These are sales attributed to games grouped by their release year, independent of when the sale occurred. The story compares three named regions. The snapshot gives historical coverage and can omit releases or sales, including newer releases. It cannot establish consumer preferences or explain their causes.</p>
+<p>Data from <a href="https://www.kaggle.com/datasets/gregorut/videogamesales">GregorUT’s Video Game Sales snapshot</a>. Design adapted from <a href="https://vis.stanford.edu/files/2010-Narrative-InfoVis.pdf">Segel and Heer (2010), §3.2 and §4.4</a>.</p>
+</details>
+</footer>
+</main>
+<script id="dataset" type="application/json">{"sourceRows": 16539, "genres": ["Action", "Adventure", "Fighting", "Misc", "Platform", "Puzzle", "Racing", "Role-Playing", "Shooter", "Simulation", "Sports", "Strategy"], "periods": {"1980–2016": {"records": 16287, "regions": {"North America": {"Action": 86177, "Adventure": 10193, "Fighting": 22074, "Misc": 39692, "Platform": 44599, "Puzzle": 12201, "Racing": 35693, "Role-Playing": 32650, "Shooter": 57516, "Simulation": 18151, "Sports": 67009, "Strategy": 6783}, "Europe": {"Action": 51648, "Adventure": 6374, "Fighting": 10000, "Misc": 21177, "Platform": 20065, "Puzzle": 5052, "Racing": 23631, "Role-Playing": 18757, "Shooter": 31045, "Simulation": 11302, "Sports": 37134, "Strategy": 4484}, "Japan": {"Action": 15864, "Adventure": 5199, "Fighting": 8715, "Misc": 10667, "Platform": 13065, "Puzzle": 5668, "Racing": 5661, "Role-Playing": 35025, "Shooter": 3818, "Simulation": 6354, "Sports": 13476, "Strategy": 4910}}}, "1980–1999": {"records": 1974, "regions": {"North America": {"Action": 11090, "Adventure": 1938, "Fighting": 5973, "Misc": 3429, "Platform": 18689, "Puzzle": 5698, "Racing": 8455, "Role-Playing": 4774, "Shooter": 8960, "Simulation": 1823, "Sports": 8181, "Strategy": 2167}, "Europe": {"Action": 4441, "Adventure": 1370, "Fighting": 2449, "Misc": 1389, "Platform": 5939, "Puzzle": 1003, "Racing": 4247, "Role-Playing": 3255, "Shooter": 2050, "Simulation": 865, "Sports": 3175, "Strategy": 1224}, "Japan": {"Action": 2791, "Adventure": 1490, "Fighting": 4239, "Misc": 2159, "Platform": 7544, "Puzzle": 3250, "Racing": 2889, "Role-Playing": 11168, "Shooter": 1540, "Simulation": 2348, "Sports": 5905, "Strategy": 2159}}}, "2000–2006": {"records": 5123, "regions": {"North America": {"Action": 26022, "Adventure": 2570, "Fighting": 7895, "Misc": 10161, "Platform": 14677, "Puzzle": 2609, "Racing": 15976, "Role-Playing": 10708, "Shooter": 14511, "Simulation": 6516, "Sports": 26566, "Strategy": 1964}, "Europe": {"Action": 13125, "Adventure": 1421, "Fighting": 3641, "Misc": 6756, "Platform": 7046, "Puzzle": 1415, "Racing": 8773, "Role-Playing": 5324, "Shooter": 6396, "Simulation": 4135, "Sports": 12827, "Strategy": 932}, "Japan": {"Action": 3593, "Adventure": 1043, "Fighting": 1910, "Misc": 3664, "Platform": 2928, "Puzzle": 1515, "Racing": 1542, "Role-Playing": 9116, "Shooter": 582, "Simulation": 1923, "Sports": 3560, "Strategy": 1449}}}, "2007–2011": {"records": 6453, "regions": {"North America": {"Action": 31695, "Adventure": 4840, "Fighting": 6245, "Misc": 22304, "Platform": 8708, "Puzzle": 3778, "Racing": 9587, "Role-Playing": 11244, "Shooter": 20574, "Simulation": 9042, "Sports": 24419, "Strategy": 2235}, "Europe": {"Action": 18134, "Adventure": 2667, "Fighting": 2812, "Misc": 10352, "Platform": 4954, "Puzzle": 2496, "Racing": 7863, "Role-Playing": 5583, "Shooter": 11876, "Simulation": 4980, "Sports": 14458, "Strategy": 1830}, "Japan": {"Action": 4349, "Adventure": 1867, "Fighting": 1636, "Misc": 3593, "Platform": 1735, "Puzzle": 689, "Racing": 981, "Role-Playing": 8511, "Shooter": 823, "Simulation": 1052, "Sports": 3227, "Strategy": 1034}}}, "2012–2016": {"records": 2737, "regions": {"North America": {"Action": 17370, "Adventure": 845, "Fighting": 1961, "Misc": 3798, "Platform": 2525, "Puzzle": 116, "Racing": 1675, "Role-Playing": 5924, "Shooter": 13471, "Simulation": 770, "Sports": 7843, "Strategy": 417}, "Europe": {"Action": 15948, "Adventure": 916, "Fighting": 1098, "Misc": 2680, "Platform": 2126, "Puzzle": 138, "Racing": 2748, "Role-Playing": 4595, "Shooter": 10723, "Simulation": 1322, "Sports": 6674, "Strategy": 498}, "Japan": {"Action": 5131, "Adventure": 799, "Fighting": 930, "Misc": 1251, "Platform": 858, "Puzzle": 214, "Racing": 249, "Role-Playing": 6230, "Shooter": 873, "Simulation": 1031, "Sports": 784, "Strategy": 268}}}}}</script>
+<script>"use strict";
+
+const data = JSON.parse(document.getElementById("dataset").textContent);
+const byId = id => document.getElementById(id);
+const baseline = "1980–2016";
+const regions = Object.keys(data.periods[baseline].regions);
+const periods = Object.keys(data.periods);
+const percent = value => value.toFixed(1) + "%";
+const fmt = new Intl.NumberFormat("en-US", {maximumFractionDigits: 2});
+
+function measure(region, period, genre) {
+    const sales = data.periods[period].regions[region];
+    const total = Object.values(sales).reduce((sum, value) => sum + value, 0);
+    return {genre, share: sales[genre] / total * 100, units: sales[genre] / 100, total: total / 100};
+}
+
+function leader(region, period) {
+    const sales = data.periods[period].regions[region];
+    return Object.entries(sales).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+}
+
+const rpg = "Role-Playing";
+const action = "Action";
+const japanRpg = percent(measure("Japan", baseline, rpg).share);
+const americaRpg = percent(measure("North America", baseline, rpg).share);
+const europeRpg = percent(measure("Europe", baseline, rpg).share);
+const japanWins = periods.slice(1).filter(period => leader("Japan", period) === rpg).length;
+const steps = [
+    {
+        name: "Overview", title: "Two regions share a winner. Japan has its own.",
+        text: "Start with the top genre in each region. Action led in North America and Europe. Role-playing accounted for the largest share of recorded sales in Japan.",
+        note: "Every bar shows a share of its own region’s sales. The scale stays at 0–40% across the story.",
+        chart: "The top genre in each region", metric: "All release years · 1980–2016",
+        rows: () => regions.map(region => [region, baseline, [leader(region, baseline)]])
+    },
+    {
+        name: "Genre gap", title: "Role-playing took a bigger share in Japan.",
+        text: `The same comparison looks different once both genres are shown in all three places. Role-playing made up ${japanRpg} of sales in Japan, compared with ${americaRpg} in North America and ${europeRpg} in Europe.`,
+        note: "Action stays teal and role-playing stays amber. Select a bar for the reported sales behind its share.",
+        chart: "Action and role-playing, side by side", metric: "All release years · 1980–2016",
+        rows: () => regions.map(region => [region, baseline, [action, rpg]])
+    },
+    {
+        name: "Across eras", title: `Role-playing led in Japan across all ${japanWins} eras.`,
+        text: "From the earliest release window through 2016, role-playing led Japan’s recorded sales in every period shown. Action’s share rose and was closest in the last period.",
+        note: "These are groups of games by release year. The windows have different lengths and describe sales mix within each window.",
+        chart: "Japan across four release eras", metric: "Two genres · ranked against all 12 in each era",
+        rows: () => periods.slice(1).map(period => ["Japan", period, [action, rpg], period])
+    },
+    {
+        name: "Explore", title: "Try a different genre or era.",
+        text: "Start with role-playing in 2012–2016. Then try Shooter in that same period to see how a different genre changes the regional comparison.",
+        note: "The two dropdowns update the chart. Select any bar to inspect the numerator and denominator.",
+        chart: "Compare one genre across regions", metric: "Share of each region’s recorded sales",
+        rows: () => regions.map(region => [region, byId("period").value, [byId("genre").value]])
+    }
+];
+
+function element(tag, content, className) {
+    const el = document.createElement(tag);
+    el.textContent = content;
+    if (className) el.className = className;
+    return el;
+}
+
+function renderChart() {
+    const step = steps[current];
+    byId("chart-title").textContent = step.chart;
+    byId("metric").textContent = step.metric + " · scale 0–40%";
+    const chart = byId("chart");
+    chart.replaceChildren();
+    const details = byId("detail");
+    details.textContent = "Point to or select a bar for its recorded sales.";
+    step.rows().forEach(([region, period, genres, label = region]) => {
+        const group = element("div", "", "region");
+        group.append(element("strong", label));
+        genres.forEach(genre => {
+            const value = measure(region, period, genre);
+            const bar = element("button", "", "bar");
+            bar.type = "button";
+            bar.setAttribute("aria-label", `${region}, ${period}, ${genre}: ${percent(value.share)}`);
+            const track = element("span", "", "track");
+            track.setAttribute("aria-hidden", "true");
+            const tone = genre === action ? " action" : genre === rpg ? " rpg" : "";
+            const fill = element("span", "", "fill" + tone);
+            fill.style.width = value.share / 40 * 100 + "%";
+            track.append(fill);
+            bar.append(element("span", genre), track, element("span", percent(value.share), "value"));
+            const inspect = () => {
+                details.textContent = `${region} · ${period} · ${genre}: ${fmt.format(value.units)}M of ${fmt.format(value.total)}M copies (${percent(value.share)}).`;
+            };
+            bar.addEventListener("pointerenter", inspect);
+            bar.addEventListener("focus", inspect);
+            bar.addEventListener("click", inspect);
+            group.append(bar);
+        });
+        chart.append(group);
+    });
+}
+
+function show(index) {
+    current = index;
+    const step = steps[index];
+    byId("step").textContent = `Step ${index + 1} of ${steps.length} · ${step.name}`;
+    byId("headline").textContent = step.title;
+    byId("narration").textContent = step.text;
+    byId("note").textContent = step.note;
+    byId("controls").hidden = index !== steps.length - 1;
+    [...byId("progress").children].forEach((button, id) => {
+        if (id === index) button.setAttribute("aria-current", "step");
+        else button.removeAttribute("aria-current");
+    });
+    byId("back").disabled = index === 0;
+    byId("next").textContent = index === steps.length - 1 ? "Restart story ↺" : `${steps[index + 1].name} →`;
+    renderChart();
+}
+
+function options(id, values, selected) {
+    const select = byId(id);
+    values.forEach(value => select.add(new Option(value, value)));
+    select.value = selected;
+    select.addEventListener("change", renderChart);
+}
+
+let current = 0;
+steps.forEach((step, index) => {
+    const button = element("button", "");
+    button.type = "button";
+    button.append(element("span", String(index + 1).padStart(2, "0")), document.createTextNode(step.name));
+    button.addEventListener("click", () => show(index));
+    byId("progress").append(button);
+});
+options("period", periods, periods.at(-1));
+options("genre", data.genres, rpg);
+byId("back").addEventListener("click", () => show(current - 1));
+byId("next").addEventListener("click", () => show((current + 1) % steps.length));
+const included = data.periods[baseline].records;
+byId("coverage").textContent = `${fmt.format(included)} of ${fmt.format(data.sourceRows)} records have release years from 1980 through 2016. Rows with missing or out-of-window years are excluded.`;
+show(0);
+</script>
+</body>
+</html>

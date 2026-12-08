@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One industry, different bestsellers</title>
+<style>
+:root{color-scheme:dark;--bg:#10171d;--panel:#172129;--line:#34424c;--text:#f2f0e7;--sub:#b8c4c9;--action:#77ddcf;--rpg:#ffc47a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1260px;margin:auto;padding:40px 48px 30px}
+header{border-bottom:1px solid var(--line);padding-bottom:25px}
+.eyebrow{color:var(--action);font-size:.79rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.038em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6vw,4.85rem);margin:6px 0 12px}
+h2{font-size:clamp(2rem,3.45vw,3.2rem);margin:10px 0 14px}
+p{margin:0 0 13px}
+.sub,small,footer{color:var(--sub)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0}
+button,select{background:#1b2831;color:var(--text);border:1px solid var(--line);border-radius:7px;font:inherit;cursor:pointer}
+button{padding:9px 13px}
+button:hover,select:hover{border-color:var(--action)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--action);outline-offset:3px}
+nav button{text-align:left;font-size:.9rem;border-top:3px solid #42535e}
+nav button[aria-current=step]{border-top-color:var(--action);color:var(--action);background:#1a3336}
+nav button span{display:inline-block;margin-right:.55rem;color:inherit}
+.layout{display:grid;grid-template-columns:minmax(245px,.72fr) minmax(0,1.55fr);gap:32px;align-items:start}
+.copy{padding:14px 0 0}
+#narration{color:var(--sub);max-width:37ch}
+#note{border-left:2px solid var(--action);padding-left:13px;margin-top:22px;font-size:.9rem;max-width:42ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:21px 23px}
+.panel h3{font-size:1.12rem;margin:0 0 2px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.controls[hidden]{display:none}
+label{display:grid;font-size:.8rem;color:var(--sub);gap:3px}
+select{padding:5px 8px;min-width:130px}
+.chart{margin-top:13px}
+.axis{margin:11px 60px 4px 113px;display:flex;justify-content:space-between;color:var(--sub);font-size:.68rem;font-variant-numeric:tabular-nums}
+.region{padding:9px 0;border-top:1px solid var(--line)}
+.region strong{display:block;margin-bottom:4px;font-size:.88rem}
+.bar{display:grid;grid-template-columns:105px minmax(0,1fr) 52px;gap:8px;align-items:center;width:100%;padding:3px 0;background:transparent;border:0;text-align:left;font-size:.79rem}
+.bar:hover,.bar:focus-visible{background:#24333f}
+.track{background:#25343e;height:10px;border-radius:2px;overflow:hidden}
+.fill{display:block;height:100%;background:#a8bcc9}
+.fill.action{background:var(--action)}
+.fill.rpg{background:var(--rpg)}
+.value{text-align:right;font-variant-numeric:tabular-nums}
+#detail{background:#111a21;padding:9px 10px;margin-top:8px;min-height:41px;font-size:.81rem;color:var(--sub);border-radius:5px}
+.actions{display:flex;justify-content:space-between;gap:8px;margin:21px 0}
+#next{background:var(--action);color:#102425;border-color:var(--action);font-weight:700}
+footer{border-top:1px solid var(--line);padding-top:12px;font-size:.82rem}
+footer p{margin:8px 0}
+a{color:var(--action)}
+@media(max-width:720px){main{padding:24px 18px}.layout{display:block}.copy{padding:0}.panel{padding:15px;margin-top:18px}nav{gap:4px}nav button{padding:6px;font-size:.75rem}nav button span{display:block}.bar{grid-template-columns:86px minmax(0,1fr) 43px}.axis{margin-left:94px;margin-right:51px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Video game sales · 1980–2016</p>
+<h1>One industry, different bestsellers</h1>
+<p class="sub">How the games that sold best changed across North America, Europe and Japan.</p>
+</header>
+<nav aria-label="Story progress" id="progress"></nav>
+<div class="layout">
+<section class="copy" aria-live="polite">
+<p class="eyebrow" id="step"></p>
+<h2 id="headline"></h2>
+<p id="narration"></p>
+<p id="note"></p>
+</section>
+<section class="panel" aria-labelledby="chart-title">
+<h3 id="chart-title"></h3>
+<small id="metric"></small>
+<div class="controls" id="controls" hidden>
+<label>Release period <select id="period"></select></label>
+<label>Genre <select id="genre"></select></label>
+</div>
+<div class="chart"><div class="axis" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span></div><div id="chart"></div></div>
+<div id="detail" role="status"></div>
+</section>
+</div>
+<div class="actions"><button id="back" type="button">← Back</button><button id="next" type="button"></button></div>
+<footer>
+<details><summary>Data, definitions and sources</summary>
+<p id="coverage"></p>
+<p>Sales are reported in millions of copies per title–platform record. Each percentage divides a genre’s sales by total recorded sales across all 12 genres within the same region and release period. These are sales attributed to games grouped by their release year, independent of when the sale occurred. The story compares three named regions. The snapshot gives historical coverage and can omit releases or sales, including newer releases. It cannot establish consumer preferences or explain their causes.</p>
+<p>Data from <a href="https://www.kaggle.com/datasets/gregorut/videogamesales">GregorUT’s Video Game Sales snapshot</a>. Design adapted from <a href="https://vis.stanford.edu/files/2010-Narrative-InfoVis.pdf">Segel and Heer (2010), §3.2 and §4.4</a>.</p>
+</details>
+</footer>
+</main>
+<script id="dataset" type="application/json"><!-- DATA --></script>
+<script>/* STORY */</script>
+</body>
+</html>

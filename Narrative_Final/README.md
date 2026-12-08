@@ -1,6 +1,6 @@
 # One industry, different bestsellers
 
-ITCS 5123 · Final Project: Narrative Data Story · AI-Integrated Track  
+ITCS 4123/5123 · Final Project: Narrative Data Story · AI-Integrated Track  
 
 Download [index.html](index.html) and open it in a browser. The story runs locally with its data embedded and no network dependency. The four steps move from a comparison of regional genre leaders, to the Action–Role-Playing gap, to a time comparison within Japan, to a reader-controlled explorer. Use the step navigation, or Back and Next. Point to, focus or click a bar for its sales and regional denominator.
 
@@ -8,7 +8,7 @@ Download [index.html](index.html) and open it in a browser. The story runs local
 
 This story extends the [earlier Video Game Sales Data & Projection explorer](../DR_Exploration/Interactive_Explorer.html). It uses the same dataset and computes genre shares for the eligible records.
 
-The story extends the earlier Video Game Sales Data & Projection explorer by Anderson Zhu, Krish Thakre, and Vasista Vegesana. The earlier linked views supported open-ended exploration. This version uses the same local CSV but computes genre shares on all eligible records. The package includes a screenshot of the earlier explorer. The audience is the general public, including people with no familiarity with projections or market research.
+The story extends the earlier Video Game Sales Data & Projection explorer by Krish Thakre and Vasista Vegesana. The earlier linked views supported open-ended exploration. This version uses the same local CSV but computes genre shares on all eligible records. The package includes a screenshot of the earlier explorer. The audience is the general public, including people with no familiarity with projections or market research.
 
 The genre is a slideshow of annotated charts. The narrative structure is martini glass, with a guided argument followed by flexible controls. The layout and progress navigation adapt the Budget Forecasts case study in Segel and Heer §3.2. The two-panel arrangement, chapter controls and shared scale give visual continuity. Takeaway-first headlines, stable colors and bar labels highlight each comparison. Exact amounts are available on interaction, and the last step starts with a meaningful default before asking readers to try a new selection.
 
